@@ -61,6 +61,88 @@ def reset_telemetry_events(db: Session = Depends(get_db)):
     db.commit()
     return {"message": "Telemetry database reset successful"}
 
+class TelemetryChaosCreate(BaseModel):
+    scenario: str
+    screen: str = None
+
+@router.post("/chaos")
+def inject_telemetry_chaos(chaos: TelemetryChaosCreate, db: Session = Depends(get_db)):
+    # Verify project 1 exists
+    project = db.query(Project).filter(Project.id == 1).first()
+    if not project:
+        project = Project(id=1, name="Living Software Platform Project", repo_path=".")
+        db.add(project)
+        db.commit()
+
+    import random
+    events_to_add = []
+    now = datetime.datetime.utcnow()
+    
+    if chaos.scenario == "latency" or chaos.scenario == "all":
+        screen = chaos.screen or "Reports"
+        for i in range(5):
+            events_to_add.append(TelemetryEvent(
+                id="tel_lat_" + str(uuid.uuid4())[:8],
+                project_id=1,
+                type="performance",
+                screen=screen,
+                details={"latency": random.randint(1100, 1300)},
+                timestamp=now - datetime.timedelta(minutes=i)
+            ))
+            
+    if chaos.scenario == "rage_click" or chaos.scenario == "all":
+        screen = chaos.screen or "ClientAppContainer"
+        for i in range(5):
+            events_to_add.append(TelemetryEvent(
+                id="tel_rage_" + str(uuid.uuid4())[:8],
+                project_id=1,
+                type="click",
+                screen=screen,
+                details={"rage": "true"},
+                timestamp=now - datetime.timedelta(seconds=i)
+            ))
+            
+    if chaos.scenario == "cta_low" or chaos.scenario == "all":
+        screen = chaos.screen or "SubscribeCard"
+        for i in range(50):
+            events_to_add.append(TelemetryEvent(
+                id="tel_ctav_" + str(uuid.uuid4())[:8],
+                project_id=1,
+                type="cta_view",
+                screen=screen,
+                details={},
+                timestamp=now - datetime.timedelta(minutes=i)
+            ))
+        events_to_add.append(TelemetryEvent(
+            id="tel_ctac_" + str(uuid.uuid4())[:8],
+            project_id=1,
+            type="cta_click",
+            screen=screen,
+            details={},
+            timestamp=now
+        ))
+
+    if chaos.scenario == "error" or chaos.scenario == "all":
+        screen = chaos.screen or "Global"
+        for i in range(3):
+            events_to_add.append(TelemetryEvent(
+                id="tel_err_" + str(uuid.uuid4())[:8],
+                project_id=1,
+                type="error",
+                screen=screen,
+                details={"message": "TypeError: Cannot read properties of undefined (reading 'map')", "stack": "at render (page.tsx:120)"},
+                timestamp=now - datetime.timedelta(minutes=i*2)
+            ))
+            
+    if not events_to_add:
+        raise HTTPException(status_code=400, detail="Invalid chaos scenario")
+        
+    for ev in events_to_add:
+        db.add(ev)
+    db.commit()
+    
+    return {"message": f"Successfully injected {len(events_to_add)} chaos telemetry events for scenario '{chaos.scenario}'"}
+
 @router.get("/stats")
 def get_telemetry_stats(project_id: int = 1, db: Session = Depends(get_db)):
     events = db.query(TelemetryEvent).filter(TelemetryEvent.project_id == project_id).all()

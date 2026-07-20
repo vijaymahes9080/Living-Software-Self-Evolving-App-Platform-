@@ -1,5 +1,17 @@
 # Living Software Platform 🌐✨
 
+### *Autonomous Self-Evolving App Engine & Visual LangGraph Specialist Console*
+
+<br>
+
+[![Version](https://img.shields.io/badge/version-1.0.0-6C63FF?style=for-the-badge&logo=github&logoColor=white)](https://github.com/vijaymahes9080/Living-Software-Self-Evolving-App-Platform-)
+[![License](https://img.shields.io/badge/license-MIT-00C9A7?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16.2-blue?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110-emerald?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![LangGraph](https://img.shields.io/badge/LangGraph-cooperative-blueviolet?style=for-the-badge)](https://github.com/langchain-ai/langgraph)
+
+<br>
+
 An autonomous, enterprise-grade, fully open-source platform that continuously observes application usage, analyzes user behavior, indexes source code repositories, refactors components, validates against a compile sandbox, and manages deployments with transactional rollback control.
 
 ---
@@ -52,6 +64,11 @@ The system uses a modular design following Clean Architecture principles, runnin
 * **Disk Mutator**: Automatically writes changes to files on disk by matching search blocks exactly and swapping them with replacement blocks.
 * **Sandbox Verification**: Runs subprocess compilers (`py_compile` for Python, `oxlint` CLI parser for TSX/JSX) to verify syntax correctness.
 * **Backup Snapshot Registry**: Copies target files under `rollback/snapshots/` before modifications, automatically restoring original state if compiler checks fail or user requests manual rollback.
+
+### 5. Chaos Simulator & Interactive Telemetry Dashboard
+* **Chaos Engineering Simulator**: Real-time simulation triggers to inject performance latencies, client click streams (rage clicking), exception crashes, and low conversion actions.
+* **circular Health Gauge**: Integrates a dynamic gauge showing current environment status calculated dynamically from DuckDB alerts.
+* **LangGraph Visualizer**: Interactive flowchart highlighting steps dynamically across specialist nodes with sliding path animations.
 
 ---
 
