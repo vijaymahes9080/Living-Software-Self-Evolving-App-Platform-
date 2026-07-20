@@ -12,6 +12,10 @@
 
 <br>
 
+![Living Software Platform Hero Banner](assets/hero_banner.png)
+
+<br>
+
 An autonomous, enterprise-grade, fully open-source platform that continuously observes application usage, analyzes user behavior, indexes source code repositories, refactors components, validates against a compile sandbox, and manages deployments with transactional rollback control.
 
 ---
@@ -41,6 +45,10 @@ The system uses a modular design following Clean Architecture principles, runnin
 ├── vector_db/                   # Centralized Qdrant connection manager scripts
 └── scripts/                     # Startup orchestration & telemetry simulator daemons
 ```
+
+---
+
+![Self-Evolving App Control Panel](assets/dashboard_mockup.png)
 
 ---
 
