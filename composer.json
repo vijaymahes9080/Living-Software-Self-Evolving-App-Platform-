@@ -1,0 +1,12 @@
+{
+    "name": "vijaymahes9080/living-software-self-evolving-app-platform",
+    "description": "Self-Evolving App Platform",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Vijay Mahes",
+            "email": "Vijaypradhap2004@gmail.com"
+        }
+    ],
+    "require": {}
+}
